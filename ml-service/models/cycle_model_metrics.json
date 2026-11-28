@@ -1,0 +1,305 @@
+{
+  "evaluation": "Original records are split chronologically per user. Synthetic records are included in training only. Validation and test sets contain original records only. Synthetic records are generated data, not independent real participants. Updated-stage split assignment follows the position of the next-cycle target.",
+  "dataset": {
+    "mode": "original_plus_train_only_synthetic",
+    "synthetic_source": "menstrual_cycle_synthetic_train_only.csv",
+    "initial": {
+      "original_usable_rows": 895,
+      "synthetic_usable_rows": 8000,
+      "original_unique_users": 100,
+      "original_training_rows": 500,
+      "original_validation_rows": 147,
+      "original_test_rows": 248
+    },
+    "updated": {
+      "original_usable_rows": 795,
+      "synthetic_usable_rows": 7200,
+      "original_unique_users": 100,
+      "original_training_rows": 400,
+      "original_validation_rows": 147,
+      "original_test_rows": 248
+    }
+  },
+  "initial_prediction": {
+    "stage": "initial",
+    "target": "cycle_length",
+    "training_records": 8500,
+    "original_training_records": 500,
+    "synthetic_training_records": 8000,
+    "validation_records": 147,
+    "final_training_records": 8647,
+    "test_records": 248,
+    "unique_test_users": 100,
+    "validation_comparison": {
+      "training_mean": {
+        "mae_days": 6.667,
+        "rmse_days": 7.618,
+        "median_absolute_error_days": 6.795,
+        "r2": -0.0009
+      },
+      "training_median": {
+        "mae_days": 6.639,
+        "rmse_days": 7.682,
+        "median_absolute_error_days": 7.0,
+        "r2": -0.018
+      },
+      "personalized_history_mean": {
+        "mae_days": 7.481,
+        "rmse_days": 8.975,
+        "median_absolute_error_days": 7.0,
+        "r2": -0.3892
+      },
+      "random_forest": {
+        "mae_days": 8.082,
+        "rmse_days": 10.02,
+        "median_absolute_error_days": 7.067,
+        "r2": -0.7315
+      },
+      "extra_trees": {
+        "mae_days": 8.112,
+        "rmse_days": 10.069,
+        "median_absolute_error_days": 7.199,
+        "r2": -0.7488
+      },
+      "xgboost": {
+        "mae_days": 6.837,
+        "rmse_days": 8.124,
+        "median_absolute_error_days": 6.546,
+        "r2": -0.1383
+      }
+    },
+    "test_comparison": {
+      "training_mean": {
+        "mae_days": 6.267,
+        "rmse_days": 7.283,
+        "median_absolute_error_days": 5.799,
+        "r2": -0.058
+      },
+      "training_median": {
+        "mae_days": 6.448,
+        "rmse_days": 7.51,
+        "median_absolute_error_days": 6.0,
+        "r2": -0.1251
+      },
+      "personalized_history_mean": {
+        "mae_days": 6.853,
+        "rmse_days": 8.375,
+        "median_absolute_error_days": 6.0,
+        "r2": -0.399
+      },
+      "random_forest": {
+        "mae_days": 6.777,
+        "rmse_days": 8.164,
+        "median_absolute_error_days": 6.24,
+        "r2": -0.3293
+      },
+      "extra_trees": {
+        "mae_days": 7.113,
+        "rmse_days": 8.668,
+        "median_absolute_error_days": 6.263,
+        "r2": -0.4986
+      },
+      "xgboost": {
+        "mae_days": 6.436,
+        "rmse_days": 7.626,
+        "median_absolute_error_days": 6.305,
+        "r2": -0.1598
+      }
+    },
+    "age_groups": {
+      "18-24": {
+        "test_records": 58,
+        "unique_test_users": 24,
+        "selected_baseline": {
+          "name": "training_median",
+          "metrics": {
+            "mae_days": 6.155,
+            "rmse_days": 7.123,
+            "median_absolute_error_days": 6.0,
+            "r2": -0.0304
+          }
+        }
+      },
+      "25-34": {
+        "test_records": 96,
+        "unique_test_users": 38,
+        "selected_baseline": {
+          "name": "training_median",
+          "metrics": {
+            "mae_days": 7.031,
+            "rmse_days": 8.093,
+            "median_absolute_error_days": 7.0,
+            "r2": -0.2059
+          }
+        }
+      },
+      "35-45": {
+        "test_records": 94,
+        "unique_test_users": 38,
+        "selected_baseline": {
+          "name": "training_median",
+          "metrics": {
+            "mae_days": 6.032,
+            "rmse_days": 7.115,
+            "median_absolute_error_days": 5.0,
+            "r2": -0.1328
+          }
+        }
+      }
+    }
+  },
+  "updated_prediction": {
+    "stage": "updated",
+    "target": "target_next_cycle_length",
+    "training_records": 7600,
+    "original_training_records": 400,
+    "synthetic_training_records": 7200,
+    "validation_records": 147,
+    "final_training_records": 7747,
+    "test_records": 248,
+    "unique_test_users": 100,
+    "validation_comparison": {
+      "training_mean": {
+        "mae_days": 6.667,
+        "rmse_days": 7.618,
+        "median_absolute_error_days": 6.799,
+        "r2": -0.0008
+      },
+      "training_median": {
+        "mae_days": 6.639,
+        "rmse_days": 7.682,
+        "median_absolute_error_days": 7.0,
+        "r2": -0.018
+      },
+      "previous_observed_cycle": {
+        "mae_days": 8.83,
+        "rmse_days": 11.024,
+        "median_absolute_error_days": 8.0,
+        "r2": -1.096
+      },
+      "personalized_history_mean": {
+        "mae_days": 7.481,
+        "rmse_days": 8.975,
+        "median_absolute_error_days": 7.0,
+        "r2": -0.3892
+      },
+      "random_forest": {
+        "mae_days": 7.872,
+        "rmse_days": 9.8,
+        "median_absolute_error_days": 6.941,
+        "r2": -0.6565
+      },
+      "extra_trees": {
+        "mae_days": 7.877,
+        "rmse_days": 9.764,
+        "median_absolute_error_days": 6.957,
+        "r2": -0.6443
+      },
+      "xgboost": {
+        "mae_days": 6.883,
+        "rmse_days": 8.229,
+        "median_absolute_error_days": 6.553,
+        "r2": -0.1679
+      }
+    },
+    "test_comparison": {
+      "training_mean": {
+        "mae_days": 6.266,
+        "rmse_days": 7.282,
+        "median_absolute_error_days": 5.804,
+        "r2": -0.0577
+      },
+      "training_median": {
+        "mae_days": 6.448,
+        "rmse_days": 7.51,
+        "median_absolute_error_days": 6.0,
+        "r2": -0.1251
+      },
+      "previous_observed_cycle": {
+        "mae_days": 8.496,
+        "rmse_days": 10.268,
+        "median_absolute_error_days": 8.0,
+        "r2": -1.1027
+      },
+      "personalized_history_mean": {
+        "mae_days": 6.853,
+        "rmse_days": 8.375,
+        "median_absolute_error_days": 6.0,
+        "r2": -0.399
+      },
+      "random_forest": {
+        "mae_days": 6.849,
+        "rmse_days": 8.104,
+        "median_absolute_error_days": 6.472,
+        "r2": -0.3099
+      },
+      "extra_trees": {
+        "mae_days": 6.807,
+        "rmse_days": 8.112,
+        "median_absolute_error_days": 6.272,
+        "r2": -0.3124
+      },
+      "xgboost": {
+        "mae_days": 6.47,
+        "rmse_days": 7.674,
+        "median_absolute_error_days": 5.743,
+        "r2": -0.1747
+      }
+    },
+    "age_groups": {
+      "18-24": {
+        "test_records": 58,
+        "unique_test_users": 24,
+        "selected_baseline": {
+          "name": "training_median",
+          "metrics": {
+            "mae_days": 6.155,
+            "rmse_days": 7.123,
+            "median_absolute_error_days": 6.0,
+            "r2": -0.0304
+          }
+        }
+      },
+      "25-34": {
+        "test_records": 96,
+        "unique_test_users": 38,
+        "selected_baseline": {
+          "name": "training_median",
+          "metrics": {
+            "mae_days": 7.031,
+            "rmse_days": 8.093,
+            "median_absolute_error_days": 7.0,
+            "r2": -0.2059
+          }
+        }
+      },
+      "35-45": {
+        "test_records": 94,
+        "unique_test_users": 38,
+        "selected_baseline": {
+          "name": "training_median",
+          "metrics": {
+            "mae_days": 6.032,
+            "rmse_days": 7.115,
+            "median_absolute_error_days": 5.0,
+            "r2": -0.1328
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Initial prediction target is cycle_length.",
+    "Initial prediction excludes current_cycle_length.",
+    "Updated prediction target is target_next_cycle_length.",
+    "Updated prediction includes current_cycle_length.",
+    "Synthetic records are added only to training.",
+    "Validation and test records are original observations only.",
+    "Model selection uses validation MAE, not test performance.",
+    "Test data is used only for final evaluation.",
+    "Age-group results are descriptive and do not select models.",
+    "R2 is reported without alteration and may be negative.",
+    "MAE, RMSE and R2 are regression metrics, not accuracy percentages.",
+    "Results are exploratory and are not clinical validation."
+  ]
+}

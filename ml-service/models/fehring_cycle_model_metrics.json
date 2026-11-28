@@ -1,0 +1,93 @@
+{
+  "dataset": "Fehring_real_cycle_records_clean.csv",
+  "target": "next recorded cycle length",
+  "training_records": 1486,
+  "unique_participants": 147,
+  "features": [
+    "current_cycle_length",
+    "previous_cycle_length",
+    "rolling_cycle_mean",
+    "rolling_cycle_std",
+    "age",
+    "bmi",
+    "period_length"
+  ],
+  "cross_validation": {
+    "method": "GroupKFold",
+    "folds": 5,
+    "participant_leakage_check": "passed",
+    "fold_details": [
+      {
+        "fold": 1,
+        "training_records": 1188,
+        "validation_records": 298,
+        "training_participants": 117,
+        "validation_participants": 30
+      },
+      {
+        "fold": 2,
+        "training_records": 1189,
+        "validation_records": 297,
+        "training_participants": 118,
+        "validation_participants": 29
+      },
+      {
+        "fold": 3,
+        "training_records": 1189,
+        "validation_records": 297,
+        "training_participants": 118,
+        "validation_participants": 29
+      },
+      {
+        "fold": 4,
+        "training_records": 1189,
+        "validation_records": 297,
+        "training_participants": 118,
+        "validation_participants": 29
+      },
+      {
+        "fold": 5,
+        "training_records": 1189,
+        "validation_records": 297,
+        "training_participants": 117,
+        "validation_participants": 30
+      }
+    ]
+  },
+  "model_comparison": {
+    "previous_cycle": {
+      "mae_days": 2.793,
+      "rmse_days": 4.006,
+      "median_absolute_error_days": 2.0,
+      "r2": -0.067
+    },
+    "historical_mean": {
+      "mae_days": 2.318,
+      "rmse_days": 3.314,
+      "median_absolute_error_days": 1.667,
+      "r2": 0.2699
+    },
+    "random_forest": {
+      "mae_days": 2.292,
+      "rmse_days": 3.222,
+      "median_absolute_error_days": 1.638,
+      "r2": 0.31
+    },
+    "extra_trees": {
+      "mae_days": 2.257,
+      "rmse_days": 3.176,
+      "median_absolute_error_days": 1.629,
+      "r2": 0.3295
+    }
+  },
+  "selected_model": "extra_trees",
+  "selection_reason": "Selected because grouped cross-validation MAE was lower than both historical baselines.",
+  "notes": [
+    "The target is the next recorded cycle length in days.",
+    "Participants are kept separate across validation folds.",
+    "No calendar period date is predicted by this model.",
+    "Missing values are imputed within each training fold.",
+    "Ovulation and luteal-phase fields are excluded.",
+    "These results are exploratory and are not clinical validation."
+  ]
+}

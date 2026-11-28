@@ -1,0 +1,16 @@
+{
+  "userId": "test-user",
+  "stage": "initial",
+  "age": 25,
+  "bmi": 22.5,
+  "stressLevel": 3,
+  "exerciseFrequency": "Moderate",
+  "sleepHours": 7,
+  "diet": "Balanced",
+  "cycleStartDate": "2026-11-01",
+  "currentCycleLength": null,
+  "previousCycleLengths": [29, 30, 28],
+  "averageCycleLength": 28,
+  "periodLength": 5,
+  "symptoms": []
+}
