@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-12-05T14:01:44.223026+00:00",
+  "dataset": "Fehring_real_cycle_records_clean.csv",
+  "age_feature_test": {
+    "extra_trees_without_age_mae": 2.258,
+    "extra_trees_with_age_number_mae": 2.263,
+    "extra_trees_with_age_number_and_group_mae": 2.289
+  },
+  "rules": {
+    "min_participants_for_own_choice": 20,
+    "min_improvement_days": 0.05,
+    "default_method": "blend_extra_trees_with_personal_mean"
+  },
+  "policy_by_age_group": {
+    "18-24": {
+      "participants": 23,
+      "records": 140,
+      "method": "baseline_personal_mean",
+      "reason": "baseline_personal_mean was 0.098 days better than the default in cross-validation",
+      "mae_days_by_method": {
+        "baseline_personal_mean": 2.505,
+        "extra_trees": 2.828,
+        "blend_extra_trees_with_personal_mean": 2.603
+      },
+      "within_3_days_pct_chosen": 73.6
+    },
+    "25-34": {
+      "participants": 67,
+      "records": 623,
+      "method": "blend_extra_trees_with_personal_mean",
+      "reason": "no alternative beat the default by 0.05 days or more",
+      "mae_days_by_method": {
+        "baseline_personal_mean": 2.284,
+        "extra_trees": 2.335,
+        "blend_extra_trees_with_personal_mean": 2.251
+      },
+      "within_3_days_pct_chosen": 73.0
+    },
+    "35-45": {
+      "participants": 36,
+      "records": 473,
+      "method": "blend_extra_trees_with_personal_mean",
+      "reason": "no alternative beat the default by 0.05 days or more",
+      "mae_days_by_method": {
+        "baseline_personal_mean": 1.75,
+        "extra_trees": 1.805,
+        "blend_extra_trees_with_personal_mean": 1.737
+      },
+      "within_3_days_pct_chosen": 82.9
+    },
+    "under_18": {
+      "participants": 0,
+      "records": 0,
+      "method": "baseline_personal_mean",
+      "reason": "no participants under 18 in the dataset; show a general estimate with a wider range and say it is less certain"
+    },
+    "46_and_above": {
+      "participants": 0,
+      "records": 0,
+      "method": "baseline_personal_mean",
+      "reason": "no participants over 45 in the dataset; show a general estimate with a wider range and say it is less certain"
+    }
+  },
+  "caveats": [
+    "Choices are made on the same cross-validation data they are measured on, so they are slightly optimistic.",
+    "Groups with few participants give unstable estimates.",
+    "No participants under 18 or over 45; those groups use a general estimate and must be shown as less certain."
+  ]
+}

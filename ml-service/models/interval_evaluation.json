@@ -1,0 +1,104 @@
+{
+  "created_at": "2026-12-05T14:13:16.174942+00:00",
+  "dataset": "Fehring_real_cycle_records_clean.csv",
+  "validation": "GroupKFold, 5 folds, participant-wise",
+  "centre": "50% Extra Trees + 50% personal mean",
+  "nominal_coverage_pct": 80,
+  "overall": {
+    "fixed_plus_minus_3_days": {
+      "n": 1486,
+      "coverage_pct": 80.8,
+      "mean_width_days": 6.0
+    },
+    "quantile_window": {
+      "n": 1486,
+      "coverage_pct": 83.6,
+      "mean_width_days": 6.62
+    }
+  },
+  "by_age_group": {
+    "18-24": {
+      "participants": 23,
+      "fixed_plus_minus_3_days": {
+        "n": 140,
+        "coverage_pct": 75.0,
+        "mean_width_days": 6.0
+      },
+      "quantile_window": {
+        "n": 140,
+        "coverage_pct": 80.7,
+        "mean_width_days": 7.46
+      }
+    },
+    "25-34": {
+      "participants": 67,
+      "fixed_plus_minus_3_days": {
+        "n": 623,
+        "coverage_pct": 79.0,
+        "mean_width_days": 6.0
+      },
+      "quantile_window": {
+        "n": 623,
+        "coverage_pct": 84.1,
+        "mean_width_days": 7.0
+      }
+    },
+    "35-45": {
+      "participants": 36,
+      "fixed_plus_minus_3_days": {
+        "n": 473,
+        "coverage_pct": 87.3,
+        "mean_width_days": 6.0
+      },
+      "quantile_window": {
+        "n": 473,
+        "coverage_pct": 85.0,
+        "mean_width_days": 5.69
+      }
+    },
+    "age unknown": {
+      "participants": 21,
+      "fixed_plus_minus_3_days": {
+        "n": 250,
+        "coverage_pct": 76.4,
+        "mean_width_days": 6.0
+      },
+      "quantile_window": {
+        "n": 250,
+        "coverage_pct": 81.2,
+        "mean_width_days": 7.0
+      }
+    }
+  },
+  "by_user_variability": {
+    "regular (std at or below median)": {
+      "fixed_plus_minus_3_days": {
+        "n": 607,
+        "coverage_pct": 89.1,
+        "mean_width_days": 6.0
+      },
+      "quantile_window": {
+        "n": 607,
+        "coverage_pct": 86.7,
+        "mean_width_days": 5.5
+      }
+    },
+    "variable (std above median)": {
+      "fixed_plus_minus_3_days": {
+        "n": 599,
+        "coverage_pct": 74.8,
+        "mean_width_days": 6.0
+      },
+      "quantile_window": {
+        "n": 599,
+        "coverage_pct": 81.6,
+        "mean_width_days": 7.51
+      }
+    }
+  },
+  "caveats": [
+    "Exploratory evaluation on one research dataset; not clinical validation.",
+    "Coverage near the nominal value means the window is well calibrated; it is not a guarantee for any single user.",
+    "No participants under 18 or over 45."
+  ]
+}

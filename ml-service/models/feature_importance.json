@@ -1,0 +1,65 @@
+{
+  "created_at": "2026-12-05T14:14:06.036133+00:00",
+  "dataset": "Fehring_real_cycle_records_clean.csv",
+  "model": "extra_trees",
+  "method": "permutation importance, GroupKFold 5 folds, 10 shuffles per feature",
+  "records": 1486,
+  "participants": 147,
+  "mean_base_mae_days": 2.262,
+  "features_ranked": [
+    {
+      "feature": "rolling_cycle_mean",
+      "plain_label": "the average of your last few cycles",
+      "mae_increase_days_when_shuffled": 0.567,
+      "fold_std": 0.119,
+      "missing_share_pct": 9.9
+    },
+    {
+      "feature": "current_cycle_length",
+      "plain_label": "your most recent cycle length",
+      "mae_increase_days_when_shuffled": 0.172,
+      "fold_std": 0.057,
+      "missing_share_pct": 0.0
+    },
+    {
+      "feature": "previous_cycle_length",
+      "plain_label": "the cycle before your most recent one",
+      "mae_increase_days_when_shuffled": 0.018,
+      "fold_std": 0.021,
+      "missing_share_pct": 9.9
+    },
+    {
+      "feature": "rolling_cycle_std",
+      "plain_label": "how much your recent cycles vary",
+      "mae_increase_days_when_shuffled": 0.006,
+      "fold_std": 0.012,
+      "missing_share_pct": 18.8
+    },
+    {
+      "feature": "period_length",
+      "plain_label": "how many days your period lasts",
+      "mae_increase_days_when_shuffled": -0.004,
+      "fold_std": 0.011,
+      "missing_share_pct": 0.2
+    },
+    {
+      "feature": "age",
+      "plain_label": "your age",
+      "mae_increase_days_when_shuffled": -0.01,
+      "fold_std": 0.014,
+      "missing_share_pct": 16.8
+    },
+    {
+      "feature": "bmi",
+      "plain_label": "your BMI",
+      "mae_increase_days_when_shuffled": -0.011,
+      "fold_std": 0.011,
+      "missing_share_pct": 20.1
+    }
+  ],
+  "caveats": [
+    "Importance describes what the model relies on, not what causes a cycle to be longer or shorter.",
+    "Inputs that are correlated share importance, so small values do not prove an input is unrelated to cycle length.",
+    "Values near zero or within the fold spread (fold_std) are indistinguishable from no effect."
+  ]
+}
